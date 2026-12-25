@@ -1,0 +1,27 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --color-accent: #1f5c45;
+  --color-accent-dark: #154030;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 font-sans tabular-nums antialiased transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100;
+}
+
+@layer base {
+  input,
+  textarea {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 transition-colors placeholder:text-slate-400 focus:border-accent focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-emerald-500;
+  }
+
+  button {
+    @apply inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition-all active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100;
+  }
+}
+
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-accent dark:outline-emerald-400;
+}
